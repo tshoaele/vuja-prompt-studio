@@ -174,7 +174,11 @@ if(d.finishing.other_exclusions)negative.push(d.finishing.other_exclusions);
 return {data:d,prompt:parts.join(" "),negative:negative.join(", ")};
 }
 function render(){
-const built=build(),output=format==="json"?JSON.stringify(built.data,null,2):format==="one"?built.prompt.replace(/\s+/g," ").trim():built.prompt;
+const built=build(),d=built.data,c=d.character;
+const compact=[d.concept,"Create a "+d.visual_direction.style+" image in "+d.format.aspect_ratio+" format, "+d.format.composition.toLowerCase()+".",d.visual_direction.lighting+".",d.visual_direction.colour_palette,d.visual_direction.setting,[
+c.identity,c.physique,c.complexion,c.hair,c.features,c.cultural,c.expression,c.outfit_and_pose,c.title_or_rank,c.signature_ability,c.defining_trait
+].filter(Boolean).join(", "),d.additional_direction,d.reference_image_guidance,d.finishing.signature].filter(Boolean).join(" ").replace(/\s+/g," ").trim();
+const output=format==="json"?JSON.stringify(d,null,2):format==="negative"?built.negative:format==="one"?compact:built.prompt;
 $("result").value=output;
 const count=output.trim()?output.trim().split(/\s+/).length:0;
 $("words").textContent=count+" words";
