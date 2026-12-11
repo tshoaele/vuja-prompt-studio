@@ -26,7 +26,7 @@
 <div class="field"><label for="ratio">Aspect ratio</label><select id="ratio"><option value="9:16">9:16 · Portrait</option><option value="1:1">1:1 · Square</option><option value="3:4">3:4 · Portrait</option><option value="16:9">16:9 · Landscape</option></select></div>
 <div class="field"><label for="composition">Composition</label><select id="composition"><option>Full-body character</option><option selected>Three-quarter portrait</option><option>Close-up portrait</option><option>Wide cinematic scene</option><option>Centered character dossier</option></select></div>
 </div>
-<div class="details" open><details open><summary>Look & atmosphere</summary><div class="inside">
+<div class="details"><details open><summary>Look & atmosphere</summary><div class="inside">
 <div class="two"><div class="field"><label for="style">Visual style</label><select id="style"><option>Premium cinematic anime</option><option>Photorealistic cinematic</option><option>Painterly anime illustration</option><option>Graphic novel realism</option><option>Retro anime cel animation</option></select></div><div class="field"><label for="lighting">Lighting</label><select id="lighting"><option>Cinematic dramatic lighting</option><option>Soft natural lighting</option><option>Hard directional lighting</option><option>Volumetric atmospheric lighting</option><option>Moody low-key lighting</option></select></div></div>
 <div class="field"><label for="palette">Colour direction</label><input id="palette" value="Rich natural tones with controlled contrast" placeholder="Describe the colour palette"></div>
 <div class="field"><label for="scene">Setting and atmosphere</label><textarea class="short" id="scene" placeholder="Location, weather, mood, background details..."></textarea></div>
@@ -107,8 +107,9 @@ $("guideTitle").textContent=val("composition");
 $("guideText").textContent=val("ratio")==="16:9"?"Use the width for environment and atmosphere. Keep the main subject readable within the frame.":val("ratio")==="1:1"?"Keep the subject balanced in the square, with enough room for important details.":"Keep the subject clear and leave breathing room around the silhouette.";
 const ratio=val("ratio").split(":").map(Number);
 $("frame").style.aspectRatio=ratio[0]+" / "+ratio[1];
-$("frame").style.height=ratio[0]/ratio[1]>1.25?"54px":ratio[0]/ratio[1]>.9?"78px":"90px";
-$("frame").style.width="auto";
+const frameHeight=ratio[0]/ratio[1]>1.25?54:ratio[0]/ratio[1]>.9?78:90;
+$("frame").style.height=frameHeight+"px";
+$("frame").style.width=(frameHeight*ratio[0]/ratio[1])+"px";
 }
 ids.forEach(id=>$(id).addEventListener("input",render));
 document.querySelectorAll('input[name="exclude"]').forEach(el=>el.addEventListener("change",render));
