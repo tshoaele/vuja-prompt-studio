@@ -3,36 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101310">
-<meta name="description" content="A focused workspace for building detailed AI image-generation prompts.">
-<title>Vuja Prompt Studio</title>
+<meta name="theme-color" content="#111514">
+<meta name="description" content="A visual direction studio for distinctive anime and cinematic AI artwork.">
+<title>Vuja Prompt Studio | Creative Direction</title>
 <style>
 :root{color-scheme:dark;--bg:#101310;--panel:#181d19;--panel2:#202720;--line:#303a32;--text:#edf1e9;--muted:#9aa69a;--accent:#c8e36a;--accent-ink:#17200d;--danger:#f0a18c;--radius:15px;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px 22px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0 18px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.08em}.mark{width:31px;height:31px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900}.status{font-size:12px;color:var(--muted)}.intro{padding:28px 0 22px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.intro h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:8px 0}.intro p{color:var(--muted);margin:0;max-width:620px}.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.preset,.tab,.secondary,.primary{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);color:var(--text);font-size:13px}.preset:hover,.tab:hover,.secondary:hover{border-color:#75856f}.preset.active,.tab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel h2{font-size:16px;margin:0}.hint{color:var(--muted);font-size:12px}.field{margin:0 0 14px}.field label,.label{display:block;font-size:12px;color:#c5cec2;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#111612;border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:78px}.field textarea.short{min-height:58px}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.details{border-top:1px solid var(--line);padding:12px 0}.details summary{cursor:pointer;font-weight:650;font-size:13px;list-style:none;display:flex;justify-content:space-between}.details summary:after{content:"+";color:var(--accent);font-size:17px;line-height:1}.details[open] summary:after{content:"−"}.details .inside{padding-top:13px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{display:flex;gap:6px;align-items:center;background:#111612;border:1px solid var(--line);padding:6px 9px;border-radius:8px;font-size:12px;color:#d7dfd3}.chip input{accent-color:var(--accent)}.toggleline{display:flex;align-items:center;gap:9px;font-size:13px;color:#d7dfd3;margin:10px 0}.toggleline input{accent-color:var(--accent)}.output{position:sticky;top:16px}.tabs{display:flex;gap:6px}.tab{padding:7px 10px}.output textarea{width:100%;min-height:420px;background:#111612;border:1px solid var(--line);border-radius:10px;padding:13px;color:#e9eee4;line-height:1.65;font-size:13px;resize:vertical}.outputbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:750;padding:10px 15px}.secondary{padding:9px 13px}.stats{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.guide{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}.guide-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.guide h3{font-size:14px;margin:0}.guide-content{display:grid;grid-template-columns:120px 1fr;gap:15px;align-items:center}.frame-wrap{height:118px;display:grid;place-items:center;background:#111612;border-radius:10px}.frame{height:90px;aspect-ratio:9/16;border:1px solid var(--accent);border-radius:4px;position:relative;max-width:95px}.frame:before{content:"";position:absolute;inset:15% 15% 25%;border:1px dashed #81936d;border-radius:50% 50% 8% 8%}.frame:after{content:"";position:absolute;left:10%;right:10%;bottom:10%;height:1px;background:#81936d}.guide-copy{font-size:12px;color:var(--muted)}.guide-copy strong{color:var(--text);display:block;font-size:13px;margin-bottom:4px}.footer{color:#687469;font-size:11px;text-align:center;padding-top:22px}@media(max-width:850px){.workspace{grid-template-columns:1fr}.output{position:static}.output textarea{min-height:300px}}@media(max-width:520px){.shell{padding:16px 12px 30px}.panel{padding:14px}.two{grid-template-columns:1fr}.guide-content{grid-template-columns:100px 1fr}.status{display:none}}
+
+/* Vuja art-direction layer */
+:root{color-scheme:dark;--bg:#111514;--panel:#1a211e;--panel2:#232d28;--line:#35433c;--text:#f1eee5;--muted:#a6b0a7;--accent:#c99b58;--accent-ink:#17150f;--teal:#4f827b;--radius:17px}
+body{background:radial-gradient(ellipse at 85% -10%,rgba(79,130,123,.16),transparent 38%),var(--bg)}
+.shell{max-width:1260px;padding-top:28px}
+.topbar{border-color:#35433c}
+.brand{letter-spacing:.13em;font-size:12px}
+.mark{border-radius:9px;background:var(--teal);color:#f5f1e8;box-shadow:0 0 0 4px rgba(79,130,123,.12)}
+.status{letter-spacing:.12em;font-size:10px}
+.intro{padding:38px 0 26px}
+.eyebrow{color:#d6ad72;letter-spacing:.2em}
+.intro h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.045em;max-width:760px}
+.intro p{font-size:15px;max-width:590px}
+.preset{background:#171e1b;border-color:#35433c;border-radius:999px;padding:9px 15px}
+.preset.active,.tab.active{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.preset:hover,.tab:hover,.secondary:hover{border-color:var(--accent)}
+.workspace{gap:18px}
+.panel,.guide{background:linear-gradient(145deg,rgba(35,45,40,.72),rgba(26,33,30,.98));border-color:#35433c;border-radius:17px;box-shadow:0 14px 36px rgba(0,0,0,.12)}
+.panel{padding:21px}
+.panel h2{letter-spacing:-.015em}
+.field label,.label{color:#d8d5ca}
+.field input,.field select,.field textarea,.output textarea{background:#121916;border-color:#3a4841;border-radius:10px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(79,130,123,.12)}
+.preset.active{box-shadow:0 5px 18px rgba(79,130,123,.18)}
+.primary{background:var(--accent);border-color:var(--accent);border-radius:999px;padding:10px 18px}
+.secondary,.tab{border-radius:999px}
+.details{border-color:#35433c}
+.details summary:after{color:var(--accent)}
+.chip{background:#121916;border-color:#3a4841}
+.chip input,.toggleline input{accent-color:var(--teal)}
+.output{top:18px}
+.output textarea{min-height:460px}
+.guide{padding:18px}
+.frame-wrap{background:#121916}
+.frame{border-color:var(--accent)}
+.frame:before{border-color:var(--teal)}
+.frame:after{background:var(--teal)}
+.footer{letter-spacing:.16em;padding-top:28px}
+.footer span{color:var(--accent)}
+@media(max-width:850px){.intro{padding:28px 0 20px}.output textarea{min-height:320px}}
+
 </style>
 </head>
-<body>
+<body class="studio">
 <div class="shell">
-<header class="topbar"><div class="brand"><span class="mark">V</span><span>VUJA PROMPT STUDIO</span></div><span class="status">Focused workspace · Local only</span></header>
-<section class="intro"><div class="eyebrow">Prompt builder</div><h1>Your vision. Better expressed.</h1><p>Build a clear, detailed image prompt without wrestling with a crowded interface.</p></section>
+<header class="topbar"><div class="brand"><span class="mark">V</span><span>VUJA PROMPT STUDIO</span></div><span class="status">CREATIVE DIRECTION · BUILT FOR YOUR VISION</span></header>
+<section class="intro"><div class="eyebrow">Art direction, without the noise</div><h1>Make the image feel intentional.</h1><p>Shape the character, control the visual language, and build prompts with the detail your ideas deserve.</p></section>
 <nav class="presets" aria-label="Prompt presets">
-<button class="preset active" data-preset="cinematic">Cinematic character</button><button class="preset" data-preset="dossier">Character dossier</button><button class="preset" data-preset="wallpaper">Desktop wallpaper</button><button class="preset" data-preset="header">Wide header</button><button class="preset" data-preset="tactician">Rogue tactician</button>
+<button class="preset active" data-preset="cinematic">Cinematic anime</button><button class="preset" data-preset="african">African anime lead</button><button class="preset" data-preset="sovereign">Sovereign</button><button class="preset" data-preset="dossier">Character dossier</button><button class="preset" data-preset="wallpaper">Wallpaper</button><button class="preset" data-preset="tactician">Dark tactician</button>
 </nav>
 <main class="workspace">
 <section class="panel">
 <div class="panel-head"><h2>Build your prompt</h2><span class="hint">Your inputs stay in this browser</span></div>
-<div class="field"><label for="concept">Core concept</label><textarea id="concept" placeholder="Describe the image you want to create..." rows="3">A powerful anime character portrait with a cinematic sense of scale.</textarea></div>
+<div class="field"><label for="concept">Core concept</label><textarea id="concept" placeholder="Describe the image you want to create..." rows="3">A premium anime character portrait with a commanding presence, expressive detail and cinematic scale.</textarea></div>
 <div class="two">
 <div class="field"><label for="ratio">Aspect ratio</label><select id="ratio"><option value="9:16">9:16 · Portrait</option><option value="1:1">1:1 · Square</option><option value="3:4">3:4 · Portrait</option><option value="16:9">16:9 · Landscape</option></select></div>
 <div class="field"><label for="composition">Composition</label><select id="composition"><option>Full-body character</option><option selected>Three-quarter portrait</option><option>Close-up portrait</option><option>Wide cinematic scene</option><option>Centered character dossier</option></select></div>
 </div>
 <div class="details"><details open><summary>Look & atmosphere</summary><div class="inside">
 <div class="two"><div class="field"><label for="style">Visual style</label><select id="style"><option>Premium cinematic anime</option><option>Photorealistic cinematic</option><option>Painterly anime illustration</option><option>Graphic novel realism</option><option>Retro anime cel animation</option></select></div><div class="field"><label for="lighting">Lighting</label><select id="lighting"><option>Cinematic dramatic lighting</option><option>Soft natural lighting</option><option>Hard directional lighting</option><option>Volumetric atmospheric lighting</option><option>Moody low-key lighting</option></select></div></div>
-<div class="field"><label for="palette">Colour direction</label><input id="palette" value="Rich natural tones with controlled contrast" placeholder="Describe the colour palette"></div>
+<div class="field"><label for="palette">Colour direction</label><input id="palette" value="Rich, natural skin tones, deep teal accents, warm ivory highlights and controlled cinematic contrast" placeholder="Describe the colour palette"></div>
 <div class="field"><label for="scene">Setting and atmosphere</label><textarea class="short" id="scene" placeholder="Location, weather, mood, background details..."></textarea></div>
 </div></details></div>
 <div class="details"><details><summary>Character & story</summary><div class="inside">
-<div class="two"><div class="field"><label for="identity">Identity / character</label><input id="identity" placeholder="Name, age range, cultural identity..."></div><div class="field"><label for="physique">Build / physique</label><input id="physique" placeholder="Athletic, lean, imposing..."></div></div>
+<div class="two"><div class="field"><label for="identity">Identity / character</label><input id="identity" placeholder="Name, age range, character identity..."></div><div class="field"><label for="physique">Build / physique</label><input id="physique" placeholder="Athletic, lean, imposing..."></div></div><div class="two"><div class="field"><label for="complexion">Skin tone / complexion</label><input id="complexion" placeholder="Deep brown, rich umber, warm medium brown..."></div><div class="field"><label for="hair">Hair / grooming</label><input id="hair" placeholder="Cornrows, textured fade, locs, bald..."></div></div><div class="two"><div class="field"><label for="features">Facial features / likeness</label><input id="features" placeholder="Face shape, eyes, facial hair, likeness..."></div><div class="field"><label for="cultural">Cultural details</label><input id="cultural" placeholder="South African references, textile, motifs..."></div></div>
 <div class="two"><div class="field"><label for="expression">Expression</label><input id="expression" placeholder="Calm, focused, intimidating..."></div><div class="field"><label for="outfit">Outfit and pose</label><input id="outfit" placeholder="Clothing, stance, gestures..."></div></div>
 <div class="two"><div class="field"><label for="rank">Title / rank</label><input id="rank" placeholder="Optional title or rank"></div><div class="field"><label for="ability">Signature ability</label><input id="ability" placeholder="Optional power or skill"></div></div>
 <div class="field"><label for="trait">Defining visual trait</label><input id="trait" placeholder="Distinctive feature, silhouette, accessory..."></div>
@@ -56,16 +97,18 @@
 <aside class="guide"><div class="guide-head"><h3>Composition guide</h3><span class="hint" id="guideRatio">9:16 frame</span></div><div class="guide-content"><div class="frame-wrap"><div class="frame" id="frame"></div></div><div class="guide-copy"><strong id="guideTitle">Portrait framing</strong><span id="guideText">Keep the subject clear and leave breathing room around the silhouette. This is a framing guide, not an image preview.</span></div></div></aside>
 </section>
 </main>
-<footer class="footer">VUJA PROMPT STUDIO · A simple tool for more intentional image prompts</footer>
+<footer class="footer">VUJA PROMPT STUDIO <span>·</span> DISTINCTIVE BY DESIGN</footer>
 </div>
 <script>
 (function(){
 "use strict";
-const ids=["concept","ratio","composition","style","lighting","palette","scene","identity","physique","expression","outfit","rank","ability","trait","direction","customExclude","textMode","reference","signature"];
+const ids=["concept","ratio","composition","style","lighting","palette","scene","identity","physique","complexion","hair","features","cultural","expression","outfit","rank","ability","trait","direction","customExclude","textMode","reference","signature"];
 const $=id=>document.getElementById(id);
 let format="prompt";
 const presets={
 cinematic:{ratio:"9:16",composition:"Three-quarter portrait",style:"Premium cinematic anime",lighting:"Cinematic dramatic lighting"},
+african:{ratio:"9:16",composition:"Three-quarter portrait",style:"Premium cinematic anime",lighting:"Cinematic dramatic lighting",identity:"Black African anime protagonist",physique:"Athletic, grounded and powerful",complexion:"Rich deep-brown skin with natural warm undertones",hair:"Short textured hair with a clean fade",palette:"Rich natural skin tones, warm ivory highlights and deep teal accents"},
+sovereign:{ratio:"9:16",composition:"Full-body character",style:"Premium cinematic anime",lighting:"Volumetric atmospheric lighting",identity:"Sovereign Architect",physique:"Imposing athletic build",expression:"Calm, controlled authority",outfit:"Regal dark-fantasy combat attire with intricate construction",trait:"Distinctive sovereign presence",palette:"Deep teal, charcoal, warm ivory and restrained amber"},
 dossier:{ratio:"1:1",composition:"Centered character dossier",style:"Graphic novel realism",lighting:"Hard directional lighting"},
 wallpaper:{ratio:"16:9",composition:"Wide cinematic scene",style:"Premium cinematic anime",lighting:"Volumetric atmospheric lighting"},
 header:{ratio:"16:9",composition:"Wide cinematic scene",style:"Painterly anime illustration",lighting:"Soft natural lighting"},
@@ -74,7 +117,7 @@ tactician:{ratio:"3:4",composition:"Full-body character",style:"Premium cinemati
 function val(id){return $(id).value.trim()}
 function data(){
 const excluded=Array.from(document.querySelectorAll('input[name="exclude"]:checked')).map(x=>x.value);
-return {concept:val("concept"),format:{aspect_ratio:val("ratio"),composition:val("composition")},visual_direction:{style:val("style"),lighting:val("lighting"),colour_palette:val("palette"),setting:val("scene")},character:{identity:val("identity"),physique:val("physique"),expression:val("expression"),outfit_and_pose:val("outfit"),title_or_rank:val("rank"),signature_ability:val("ability"),defining_trait:val("trait")},additional_direction:val("direction"),reference_image_guidance:val("reference"),finishing:{excluded_colours:excluded,other_exclusions:val("customExclude"),text_in_image:val("textMode"),signature:$("signature").checked?"Subtle Vuja Tsoaela signature at bottom right":"No signature"}};
+return {concept:val("concept"),format:{aspect_ratio:val("ratio"),composition:val("composition")},visual_direction:{style:val("style"),lighting:val("lighting"),colour_palette:val("palette"),setting:val("scene")},character:{identity:val("identity"),physique:val("physique"),complexion:val("complexion"),hair:val("hair"),features:val("features"),cultural:val("cultural"),expression:val("expression"),outfit_and_pose:val("outfit"),title_or_rank:val("rank"),signature_ability:val("ability"),defining_trait:val("trait")},additional_direction:val("direction"),reference_image_guidance:val("reference"),finishing:{excluded_colours:excluded,other_exclusions:val("customExclude"),text_in_image:val("textMode"),signature:$("signature").checked?"Subtle Vuja Tsoaela signature at bottom right":"No signature"}};
 }
 function build(){
 const d=data(),parts=[];
@@ -84,7 +127,7 @@ parts.push("Visual style: "+d.visual_direction.style+". Lighting: "+d.visual_dir
 if(d.visual_direction.colour_palette)parts.push("Colour palette: "+d.visual_direction.colour_palette+".");
 if(d.visual_direction.setting)parts.push("Setting and atmosphere: "+d.visual_direction.setting+".");
 const c=d.character;
-const character=[["Identity",c.identity],["Physique",c.physique],["Expression",c.expression],["Outfit and pose",c.outfit_and_pose],["Title or rank",c.title_or_rank],["Signature ability",c.signature_ability],["Defining trait",c.defining_trait]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]+".");
+const character=[["Identity",c.identity],["Physique",c.physique],["Skin tone / complexion",c.complexion],["Hair / grooming",c.hair],["Facial features / likeness",c.features],["Cultural details",c.cultural],["Expression",c.expression],["Outfit and pose",c.outfit_and_pose],["Title or rank",c.title_or_rank],["Signature ability",c.signature_ability],["Defining trait",c.defining_trait]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]+".");
 if(character.length)parts.push("Character details: "+character.join(" "));
 if(d.additional_direction)parts.push("Additional direction: "+d.additional_direction);
 if(d.reference_image_guidance)parts.push("Reference guidance: "+d.reference_image_guidance);
