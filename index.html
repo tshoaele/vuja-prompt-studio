@@ -92,24 +92,25 @@ textarea{min-height:76px;resize:vertical}
 <main class="workspace">
 <section class="panel">
 <div class="panel-head"><h2>Build your prompt</h2><span class="hint">Your inputs stay in this browser</span></div>
+<div class="details"><details open><summary>1. Starting point</summary><div class="inside">
 <div class="field"><label for="concept">Core concept</label><textarea id="concept" placeholder="Describe the image you want to create..." rows="3">A premium anime character portrait with a commanding presence, expressive detail and cinematic scale.</textarea></div>
 <div class="two">
 <div class="field"><label for="ratio">Aspect ratio</label><select id="ratio"><option value="9:16">9:16 · Portrait</option><option value="1:1">1:1 · Square</option><option value="3:4">3:4 · Portrait</option><option value="16:9">16:9 · Landscape</option></select></div>
 <div class="field"><label for="composition">Composition</label><select id="composition"><option>Full-body character</option><option selected>Three-quarter portrait</option><option>Close-up portrait</option><option>Wide cinematic scene</option><option>Centered character dossier</option></select></div>
-</div>
-<div class="details"><details open><summary>Look & atmosphere</summary><div class="inside">
+</div></div></details></div>
+<div class="details"><details><summary>3. World & visual direction</summary><div class="inside">
 <div class="two"><div class="field"><label for="style">Visual style</label><select id="style"><option>Premium cinematic anime</option><option>Photorealistic cinematic</option><option>Painterly anime illustration</option><option>Graphic novel realism</option><option>Retro anime cel animation</option></select></div><div class="field"><label for="lighting">Lighting</label><select id="lighting"><option>Cinematic dramatic lighting</option><option>Soft natural lighting</option><option>Hard directional lighting</option><option>Volumetric atmospheric lighting</option><option>Moody low-key lighting</option></select></div></div>
 <div class="field"><label for="palette">Colour direction</label><input id="palette" value="Rich, natural skin tones, deep teal accents, warm ivory highlights and controlled cinematic contrast" placeholder="Describe the colour palette"></div>
 <div class="field"><label for="scene">Setting and atmosphere</label><textarea class="short" id="scene" placeholder="Location, weather, mood, background details..."></textarea></div>
 </div></details></div>
-<div class="details"><details><summary>Character & story</summary><div class="inside">
+<div class="details"><details><summary>2. Character</summary><div class="inside">
 <div class="two"><div class="field"><label for="identity">Identity / character</label><input id="identity" placeholder="Name, age range, character identity..."></div><div class="field"><label for="physique">Build / physique</label><input id="physique" placeholder="Athletic, lean, imposing..."></div></div><div class="two"><div class="field"><label for="complexion">Skin tone / complexion</label><input id="complexion" placeholder="Deep brown, rich umber, warm medium brown..."></div><div class="field"><label for="hair">Hair / grooming</label><input id="hair" placeholder="Cornrows, textured fade, locs, bald..."></div></div><div class="two"><div class="field"><label for="features">Facial features / likeness</label><input id="features" placeholder="Face shape, eyes, facial hair, likeness..."></div><div class="field"><label for="cultural">Cultural details</label><input id="cultural" placeholder="South African references, textile, motifs..."></div></div>
 <div class="two"><div class="field"><label for="expression">Expression</label><input id="expression" placeholder="Calm, focused, intimidating..."></div><div class="field"><label for="outfit">Outfit and pose</label><input id="outfit" placeholder="Clothing, stance, gestures..."></div></div>
 <div class="two"><div class="field"><label for="rank">Title / rank</label><input id="rank" placeholder="Optional title or rank"></div><div class="field"><label for="ability">Signature ability</label><input id="ability" placeholder="Optional power or skill"></div></div>
 <div class="field"><label for="trait">Defining visual trait</label><input id="trait" placeholder="Distinctive feature, silhouette, accessory..."></div>
 <div class="field"><label for="direction">Additional direction</label><textarea class="short" id="direction" placeholder="Anything the model must understand..."></textarea></div>
 </div></details></div>
-<div class="details"><details><summary>Reference & finishing touches</summary><div class="inside">
+<div class="details"><details><summary>4. Output & finishing</summary><div class="inside">
 <div class="field"><label>Exclude these colours</label><div class="chips"><label class="chip"><input type="checkbox" name="exclude" value="purple"> Purple</label><label class="chip"><input type="checkbox" name="exclude" value="black"> Black</label><label class="chip"><input type="checkbox" name="exclude" value="gold"> Gold</label><label class="chip"><input type="checkbox" name="exclude" value="red"> Red</label></div></div>
 <div class="field"><label for="customExclude">Other exclusions</label><input id="customExclude" placeholder="Watermarks, extra fingers, text, logos..."></div>
 <div class="field"><label for="textMode">Text in image</label><select id="textMode"><option value="none">No text, unless essential</option><option value="title">Title and minimal labels only</option><option value="designed">Designed typography is part of the artwork</option></select></div>
@@ -119,10 +120,10 @@ textarea{min-height:76px;resize:vertical}
 </section>
 <section class="output-column">
 <div class="panel output">
-<div class="panel-head"><h2>Your prompt</h2><div class="tabs" role="tablist"><button class="tab active" data-format="prompt">Prompt</button><button class="tab" data-format="one">One line</button><button class="tab" data-format="json">JSON</button></div></div>
+<div class="panel-head"><h2>Your prompt</h2><div class="tabs" role="tablist"><button class="tab active" data-format="prompt">Prompt</button><button class="tab" data-format="one">Compact</button><button class="tab" data-format="negative">Negative</button><button class="tab" data-format="json">JSON</button></div></div>
 <textarea id="result" aria-label="Generated prompt" spellcheck="false" readonly aria-live="polite"></textarea>
 <div class="outputbar"><div class="stats"><span id="words">0 words</span><span id="formatLabel">Detailed prompt</span></div><button class="primary" id="copy">Copy prompt</button></div>
-<div class="notice" id="notice" aria-live="polite">Edit any field to refresh the prompt.</div>
+<div class="notice" id="notice" aria-live="polite">Your output updates as you edit. Choose a format, then copy it.</div>
 </div>
 <aside class="guide"><div class="guide-head"><h3>Composition guide</h3><span class="hint" id="guideRatio">9:16 frame</span></div><div class="guide-content"><div class="frame-wrap"><div class="frame" id="frame"></div></div><div class="guide-copy"><strong id="guideTitle">Portrait framing</strong><span id="guideText">Keep the subject clear and leave breathing room around the silhouette. This is a framing guide, not an image preview.</span></div></div></aside>
 </section>
@@ -167,14 +168,17 @@ if(d.finishing.text_in_image==="title")parts.push("Use only a clear title and mi
 if(d.finishing.text_in_image==="designed")parts.push("Typography is an intentional part of the composition. Keep all wording accurate, legible, and restrained.");
 parts.push(d.finishing.signature+".");
 parts.push("Prioritise clear anatomy, coherent details, strong composition, intentional negative space, and a polished final image. Avoid visual clutter and common image-generation artefacts.");
-return {data:d,prompt:parts.join(" ")};
+const negative=["low resolution","blurry details","poor anatomy","deformed hands","extra fingers","missing fingers","duplicated limbs","distorted face","inconsistent features","flat composition","visual clutter","unwanted text","watermarks","logos"];
+if(d.finishing.excluded_colours.length)negative.push("unwanted "+d.finishing.excluded_colours.join(", ")+" colour tones");
+if(d.finishing.other_exclusions)negative.push(d.finishing.other_exclusions);
+return {data:d,prompt:parts.join(" "),negative:negative.join(", ")};
 }
 function render(){
 const built=build(),output=format==="json"?JSON.stringify(built.data,null,2):format==="one"?built.prompt.replace(/\s+/g," ").trim():built.prompt;
 $("result").value=output;
 const count=output.trim()?output.trim().split(/\s+/).length:0;
 $("words").textContent=count+" words";
-$("formatLabel").textContent=format==="json"?"Structured JSON":format==="one"?"Single-line prompt":"Detailed prompt";
+$("formatLabel").textContent=format==="json"?"Structured JSON":format==="negative"?"Negative prompt":format==="one"?"Compact prompt":"Detailed prompt";
 $("guideRatio").textContent=val("ratio")+" frame";
 $("guideTitle").textContent=val("composition");
 $("guideText").textContent=val("ratio")==="16:9"?"Use the width for environment and atmosphere. Keep the main subject readable within the frame.":val("ratio")==="1:1"?"Keep the subject balanced in the square, with enough room for important details.":"Keep the subject clear and leave breathing room around the silhouette.";
