@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101310">
+<meta name="description" content="A focused workspace for building detailed AI image-generation prompts.">
+<title>Vuja Prompt Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#101310;--panel:#181d19;--panel2:#202720;--line:#303a32;--text:#edf1e9;--muted:#9aa69a;--accent:#c8e36a;--accent-ink:#17200d;--danger:#f0a18c;--radius:15px;font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:24px 22px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:2px 0 18px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:.08em}.mark{width:31px;height:31px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900}.status{font-size:12px;color:var(--muted)}.intro{padding:28px 0 22px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.intro h1{font-size:clamp(27px,4vw,40px);line-height:1.1;margin:8px 0}.intro p{color:var(--muted);margin:0;max-width:620px}.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.preset,.tab,.secondary,.primary{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);color:var(--text);font-size:13px}.preset:hover,.tab:hover,.secondary:hover{border-color:#75856f}.preset.active,.tab.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}.workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.panel h2{font-size:16px;margin:0}.hint{color:var(--muted);font-size:12px}.field{margin:0 0 14px}.field label,.label{display:block;font-size:12px;color:#c5cec2;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;background:#111612;border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}textarea{resize:vertical;min-height:78px}.field textarea.short{min-height:58px}.two{display:grid;grid-template-columns:1fr 1fr;gap:11px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.details{border-top:1px solid var(--line);padding:12px 0}.details summary{cursor:pointer;font-weight:650;font-size:13px;list-style:none;display:flex;justify-content:space-between}.details summary:after{content:"+";color:var(--accent);font-size:17px;line-height:1}.details[open] summary:after{content:"−"}.details .inside{padding-top:13px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{display:flex;gap:6px;align-items:center;background:#111612;border:1px solid var(--line);padding:6px 9px;border-radius:8px;font-size:12px;color:#d7dfd3}.chip input{accent-color:var(--accent)}.toggleline{display:flex;align-items:center;gap:9px;font-size:13px;color:#d7dfd3;margin:10px 0}.toggleline input{accent-color:var(--accent)}.output{position:sticky;top:16px}.tabs{display:flex;gap:6px}.tab{padding:7px 10px}.output textarea{width:100%;min-height:420px;background:#111612;border:1px solid var(--line);border-radius:10px;padding:13px;color:#e9eee4;line-height:1.65;font-size:13px;resize:vertical}.outputbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:750;padding:10px 15px}.secondary{padding:9px 13px}.stats{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.notice{font-size:12px;color:var(--muted);margin-top:10px;min-height:18px}.guide{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}.guide-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.guide h3{font-size:14px;margin:0}.guide-content{display:grid;grid-template-columns:120px 1fr;gap:15px;align-items:center}.frame-wrap{height:118px;display:grid;place-items:center;background:#111612;border-radius:10px}.frame{height:90px;aspect-ratio:9/16;border:1px solid var(--accent);border-radius:4px;position:relative;max-width:95px}.frame:before{content:"";position:absolute;inset:15% 15% 25%;border:1px dashed #81936d;border-radius:50% 50% 8% 8%}.frame:after{content:"";position:absolute;left:10%;right:10%;bottom:10%;height:1px;background:#81936d}.guide-copy{font-size:12px;color:var(--muted)}.guide-copy strong{color:var(--text);display:block;font-size:13px;margin-bottom:4px}.footer{color:#687469;font-size:11px;text-align:center;padding-top:22px}@media(max-width:850px){.workspace{grid-template-columns:1fr}.output{position:static}.output textarea{min-height:300px}}@media(max-width:520px){.shell{padding:16px 12px 30px}.panel{padding:14px}.two{grid-template-columns:1fr}.guide-content{grid-template-columns:100px 1fr}.status{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><span class="mark">V</span><span>VUJA PROMPT STUDIO</span></div><span class="status">Focused workspace · Local only</span></header>
+<section class="intro"><div class="eyebrow">Prompt builder</div><h1>Your vision. Better expressed.</h1><p>Build a clear, detailed image prompt without wrestling with a crowded interface.</p></section>
+<nav class="presets" aria-label="Prompt presets">
+<button class="preset active" data-preset="cinematic">Cinematic character</button><button class="preset" data-preset="dossier">Character dossier</button><button class="preset" data-preset="wallpaper">Desktop wallpaper</button><button class="preset" data-preset="header">Wide header</button><button class="preset" data-preset="tactician">Rogue tactician</button>
+</nav>
+<main class="workspace">
+<section class="panel">
+<div class="panel-head"><h2>Build your prompt</h2><span class="hint">Your inputs stay in this browser</span></div>
+<div class="field"><label for="concept">Core concept</label><textarea id="concept" placeholder="Describe the image you want to create..." rows="3">A powerful anime character portrait with a cinematic sense of scale.</textarea></div>
+<div class="two">
+<div class="field"><label for="ratio">Aspect ratio</label><select id="ratio"><option value="9:16">9:16 · Portrait</option><option value="1:1">1:1 · Square</option><option value="3:4">3:4 · Portrait</option><option value="16:9">16:9 · Landscape</option></select></div>
+<div class="field"><label for="composition">Composition</label><select id="composition"><option>Full-body character</option><option selected>Three-quarter portrait</option><option>Close-up portrait</option><option>Wide cinematic scene</option><option>Centered character dossier</option></select></div>
+</div>
+<div class="details" open><details open><summary>Look & atmosphere</summary><div class="inside">
+<div class="two"><div class="field"><label for="style">Visual style</label><select id="style"><option>Premium cinematic anime</option><option>Photorealistic cinematic</option><option>Painterly anime illustration</option><option>Graphic novel realism</option><option>Retro anime cel animation</option></select></div><div class="field"><label for="lighting">Lighting</label><select id="lighting"><option>Cinematic dramatic lighting</option><option>Soft natural lighting</option><option>Hard directional lighting</option><option>Volumetric atmospheric lighting</option><option>Moody low-key lighting</option></select></div></div>
+<div class="field"><label for="palette">Colour direction</label><input id="palette" value="Rich natural tones with controlled contrast" placeholder="Describe the colour palette"></div>
+<div class="field"><label for="scene">Setting and atmosphere</label><textarea class="short" id="scene" placeholder="Location, weather, mood, background details..."></textarea></div>
+</div></details></div>
+<div class="details"><details><summary>Character & story</summary><div class="inside">
+<div class="two"><div class="field"><label for="identity">Identity / character</label><input id="identity" placeholder="Name, age range, cultural identity..."></div><div class="field"><label for="physique">Build / physique</label><input id="physique" placeholder="Athletic, lean, imposing..."></div></div>
+<div class="two"><div class="field"><label for="expression">Expression</label><input id="expression" placeholder="Calm, focused, intimidating..."></div><div class="field"><label for="outfit">Outfit and pose</label><input id="outfit" placeholder="Clothing, stance, gestures..."></div></div>
+<div class="two"><div class="field"><label for="rank">Title / rank</label><input id="rank" placeholder="Optional title or rank"></div><div class="field"><label for="ability">Signature ability</label><input id="ability" placeholder="Optional power or skill"></div></div>
+<div class="field"><label for="trait">Defining visual trait</label><input id="trait" placeholder="Distinctive feature, silhouette, accessory..."></div>
+<div class="field"><label for="direction">Additional direction</label><textarea class="short" id="direction" placeholder="Anything the model must understand..."></textarea></div>
+</div></details></div>
+<div class="details"><details><summary>Reference & finishing touches</summary><div class="inside">
+<div class="field"><label>Exclude these colours</label><div class="chips"><label class="chip"><input type="checkbox" name="exclude" value="purple"> Purple</label><label class="chip"><input type="checkbox" name="exclude" value="black"> Black</label><label class="chip"><input type="checkbox" name="exclude" value="gold"> Gold</label><label class="chip"><input type="checkbox" name="exclude" value="red"> Red</label></div></div>
+<div class="field"><label for="customExclude">Other exclusions</label><input id="customExclude" placeholder="Watermarks, extra fingers, text, logos..."></div>
+<div class="field"><label for="textMode">Text in image</label><select id="textMode"><option value="none">No text, unless essential</option><option value="title">Title and minimal labels only</option><option value="designed">Designed typography is part of the artwork</option></select></div>
+<div class="field"><label for="reference">Reference image guidance</label><textarea class="short" id="reference" placeholder="If using a reference photo, describe what to preserve (likeness, outfit, pose) and what may change."></textarea></div>
+<label class="toggleline"><input id="signature" type="checkbox" checked> Include subtle “Vuja Tsoaela” signature at bottom right</label>
+</div></details></div>
+</section>
+<section>
+<div class="panel output">
+<div class="panel-head"><h2>Your prompt</h2><div class="tabs" role="tablist"><button class="tab active" data-format="prompt">Prompt</button><button class="tab" data-format="one">One line</button><button class="tab" data-format="json">JSON</button></div></div>
+<textarea id="result" aria-label="Generated prompt" spellcheck="false" readonly></textarea>
+<div class="outputbar"><div class="stats"><span id="words">0 words</span><span id="formatLabel">Detailed prompt</span></div><button class="primary" id="copy">Copy prompt</button></div>
+<div class="notice" id="notice" aria-live="polite">Edit any field to refresh the prompt.</div>
+</div>
+<aside class="guide"><div class="guide-head"><h3>Composition guide</h3><span class="hint" id="guideRatio">9:16 frame</span></div><div class="guide-content"><div class="frame-wrap"><div class="frame" id="frame"></div></div><div class="guide-copy"><strong id="guideTitle">Portrait framing</strong><span id="guideText">Keep the subject clear and leave breathing room around the silhouette. This is a framing guide, not an image preview.</span></div></div></aside>
+</section>
+</main>
+<footer class="footer">VUJA PROMPT STUDIO · A simple tool for more intentional image prompts</footer>
+</div>
+<script>
+(function(){
+"use strict";
+const ids=["concept","ratio","composition","style","lighting","palette","scene","identity","physique","expression","outfit","rank","ability","trait","direction","customExclude","textMode","reference","signature"];
+const $=id=>document.getElementById(id);
+let format="prompt";
+const presets={
+cinematic:{ratio:"9:16",composition:"Three-quarter portrait",style:"Premium cinematic anime",lighting:"Cinematic dramatic lighting"},
+dossier:{ratio:"1:1",composition:"Centered character dossier",style:"Graphic novel realism",lighting:"Hard directional lighting"},
+wallpaper:{ratio:"16:9",composition:"Wide cinematic scene",style:"Premium cinematic anime",lighting:"Volumetric atmospheric lighting"},
+header:{ratio:"16:9",composition:"Wide cinematic scene",style:"Painterly anime illustration",lighting:"Soft natural lighting"},
+tactician:{ratio:"3:4",composition:"Full-body character",style:"Premium cinematic anime",lighting:"Moody low-key lighting"}
+};
+function val(id){return $(id).value.trim()}
+function data(){
+const excluded=Array.from(document.querySelectorAll('input[name="exclude"]:checked')).map(x=>x.value);
+return {concept:val("concept"),format:{aspect_ratio:val("ratio"),composition:val("composition")},visual_direction:{style:val("style"),lighting:val("lighting"),colour_palette:val("palette"),setting:val("scene")},character:{identity:val("identity"),physique:val("physique"),expression:val("expression"),outfit_and_pose:val("outfit"),title_or_rank:val("rank"),signature_ability:val("ability"),defining_trait:val("trait")},additional_direction:val("direction"),reference_image_guidance:val("reference"),finishing:{excluded_colours:excluded,other_exclusions:val("customExclude"),text_in_image:val("textMode"),signature:$("signature").checked?"Subtle Vuja Tsoaela signature at bottom right":"No signature"}};
+}
+function build(){
+const d=data(),parts=[];
+if(d.concept)parts.push(d.concept);
+parts.push("Format: "+d.format.aspect_ratio+" aspect ratio. Composition: "+d.format.composition+".");
+parts.push("Visual style: "+d.visual_direction.style+". Lighting: "+d.visual_direction.lighting+".");
+if(d.visual_direction.colour_palette)parts.push("Colour palette: "+d.visual_direction.colour_palette+".");
+if(d.visual_direction.setting)parts.push("Setting and atmosphere: "+d.visual_direction.setting+".");
+const c=d.character;
+const character=[["Identity",c.identity],["Physique",c.physique],["Expression",c.expression],["Outfit and pose",c.outfit_and_pose],["Title or rank",c.title_or_rank],["Signature ability",c.signature_ability],["Defining trait",c.defining_trait]].filter(x=>x[1]).map(x=>x[0]+": "+x[1]+".");
+if(character.length)parts.push("Character details: "+character.join(" "));
+if(d.additional_direction)parts.push("Additional direction: "+d.additional_direction);
+if(d.reference_image_guidance)parts.push("Reference guidance: "+d.reference_image_guidance);
+if(d.finishing.excluded_colours.length||d.finishing.other_exclusions){parts.push("Avoid: "+d.finishing.excluded_colours.concat(d.finishing.other_exclusions?[d.finishing.other_exclusions]:[]).join(", ")+".");}
+if(d.finishing.text_in_image==="none")parts.push("Do not include text, captions, logos, or watermarks.");
+if(d.finishing.text_in_image==="title")parts.push("Use only a clear title and minimal labels if needed. Avoid decorative or garbled text.");
+if(d.finishing.text_in_image==="designed")parts.push("Typography is an intentional part of the composition. Keep all wording accurate, legible, and restrained.");
+parts.push(d.finishing.signature+".");
+parts.push("Prioritise clear anatomy, coherent details, strong composition, intentional negative space, and a polished final image. Avoid visual clutter and common image-generation artefacts.");
+return {data:d,prompt:parts.join(" ")};
+}
+function render(){
+const built=build(),output=format==="json"?JSON.stringify(built.data,null,2):format==="one"?built.prompt.replace(/\s+/g," ").trim():built.prompt;
+$("result").value=output;
+const count=output.trim()?output.trim().split(/\s+/).length:0;
+$("words").textContent=count+" words";
+$("formatLabel").textContent=format==="json"?"Structured JSON":format==="one"?"Single-line prompt":"Detailed prompt";
+$("guideRatio").textContent=val("ratio")+" frame";
+$("guideTitle").textContent=val("composition");
+$("guideText").textContent=val("ratio")==="16:9"?"Use the width for environment and atmosphere. Keep the main subject readable within the frame.":val("ratio")==="1:1"?"Keep the subject balanced in the square, with enough room for important details.":"Keep the subject clear and leave breathing room around the silhouette.";
+const ratio=val("ratio").split(":").map(Number);
+$("frame").style.aspectRatio=ratio[0]+" / "+ratio[1];
+$("frame").style.height=ratio[0]/ratio[1]>1.25?"54px":ratio[0]/ratio[1]>.9?"78px":"90px";
+$("frame").style.width="auto";
+}
+ids.forEach(id=>$(id).addEventListener("input",render));
+document.querySelectorAll('input[name="exclude"]').forEach(el=>el.addEventListener("change",render));
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{format=btn.dataset.format;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===btn));render()}));
+document.querySelectorAll(".preset").forEach(btn=>btn.addEventListener("click",()=>{const p=presets[btn.dataset.preset];Object.keys(p).forEach(k=>$(k).value=p[k]);document.querySelectorAll(".preset").forEach(x=>x.classList.toggle("active",x===btn));render()}));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("result").value);$("notice").textContent="Copied to clipboard."}catch(e){$("result").focus();$("result").select();$("notice").textContent="Clipboard access was blocked. Select the prompt and copy it manually."}});
+render();
+})();
+</script>
+</body>
+</html>
